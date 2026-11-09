@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@import '@fontsource/sora/latin-100.css';
+@import '@fontsource/sora/latin-300.css';
+@import '@fontsource/sora/latin-400.css';
+@import '@fontsource/sora/latin-600.css';
+@import '@fontsource/sora/latin-700.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
+
+/* Tokens da direção A — Última Luz (07 Design System v0.2). */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 75rem;
+  --breakpoint-xl: 90rem;
+
+  --color-*: initial;
+  --color-bg: #000000;
+  --color-surface: #121212;
+  --color-surface-raised: #1c1c1c;
+  --color-ink: #f5f2ec;
+  --color-text-soft: #ababab;
+  --color-primary: #ffb347;
+  --color-primary-hover: #ff8326;
+  --color-primary-pressed: #e5702a;
+  --color-on-primary: #140a02;
+  --color-focus: #f5f2ec;
+  --color-border: #6b6b6b;
+  --color-divider: #333333;
+  --color-error: #ff6b6b;
+  --color-success: #7bd88f;
+  --color-disabled-bg: #262626;
+  --color-disabled-text: #959595;
+  /* Só para o objeto aceso (capa e peças): a luz âmbar que vira sombra. */
+  --color-cover-light: #ffd78f;
+  --color-cover-deep: #c9853f;
+  --color-cover-shade: #2b1a10;
+  --color-spine: #6b350f;
+  --color-spine-dark: #3a1d08;
+  --color-pages: #e8dcc4;
+  --color-transparent: transparent;
+
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+
+  /* Escalam do frame 390 até o 1440 (valores do 07 no desktop). */
+  --text-display-xl: clamp(2.25rem, 1.043rem + 4.952vw, 5.5rem);
+  --text-display-xl--line-height: 1.09;
+  --text-h1: clamp(2rem, 1.443rem + 2.286vw, 3.5rem);
+  --text-h1--line-height: 1.14;
+  --text-h2: clamp(1.75rem, 1.471rem + 1.143vw, 2.5rem);
+  --text-h2--line-height: 1.2;
+  --text-h3: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  --text-h3--line-height: 1.33;
+  --text-body-l: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem);
+  --text-body-l--line-height: 1.5;
+  --text-body-m: 1rem;
+  --text-body-m--line-height: 1.5;
+  --text-body-s: 0.875rem;
+  --text-body-s--line-height: 1.5;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.23;
+  --text-button: 1.125rem;
+  --text-button--line-height: 1.33;
+  --text-button-s: 0.9375rem;
+  --text-button-s--line-height: 1.33;
+  --text-price-l: clamp(3.5rem, 3.129rem + 1.524vw, 4.5rem);
+  --text-price-l--line-height: 1;
+  --text-price-s: 1.75rem;
+  --text-price-s--line-height: 1.14;
+  --text-notice: 0.875rem;
+  --text-notice--line-height: 1.5;
+  --text-night-number: clamp(4.5rem, 3.943rem + 2.286vw, 6rem);
+  --text-night-number--line-height: 1;
+  --text-night-label: 0.6875rem;
+  --text-night-label--line-height: 1.27;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-full: 999px;
+
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 600ms;
+  --motion-duration-slat: 900ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --motion-ease-slat: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-body-m text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  /* 07: anel color/focus de 2 px com 2 px de folga preta, em todo elemento interativo. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-bg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility night-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-night-label);
+  line-height: var(--text-night-label--line-height);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sora leve, "voz baixa". Bold só na capa. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}
