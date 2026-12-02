@@ -1,3 +1,4 @@
+import glassesImg from '@/assets/photos/glasses-book-bed.jpg';
 import { SAMPLE_PDF, sample } from '@/shared/content';
 import { ButtonLink, Eyebrow, Reveal, Section } from '@/shared/design-system';
 
@@ -52,6 +53,17 @@ export function Sample() {
             <ButtonLink href={SAMPLE_PDF} variant="secondary" download="fourteen-quiet-nights-night-03.pdf">
               {sample.cta}
             </ButtonLink>
+          </Reveal>
+          <Reveal light i={4} className="mt-12 max-w-[30rem]">
+            <img
+              src={glassesImg}
+              alt={sample.photoAlt}
+              width={1024}
+              height={683}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[3/2] w-full object-cover object-[30%_70%]"
+            />
           </Reveal>
         </div>
       </div>

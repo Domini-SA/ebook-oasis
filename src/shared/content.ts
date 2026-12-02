@@ -42,6 +42,7 @@ export const hero = {
   body: `${PRODUCT} is a 14-day ebook plan: one small step each night, for better wind-downs, real rest and less screen time.`,
   bodyShort: 'A 14-day ebook plan: one small step each night, for better wind-downs, real rest and less screen time.',
   coverAlt: `The ${PRODUCT} ebook cover: an amber blind of fourteen slats.`,
+  photoAlt: 'A bedside lamp with a linen shade glowing warm in a dark bedroom.',
 };
 
 export const plan = {
@@ -82,6 +83,7 @@ export const sample = {
   title: ['Read a night', 'before you buy.'],
   body: 'Night 03 is free. Short on purpose: one idea, one step, one slat to close.',
   cta: 'Read Night 03 (free PDF)',
+  photoAlt: 'Reading glasses resting on a small book on a made bed.',
   page: {
     label: 'Night 03 of 14',
     title: ['Dim the room', 'an hour early'],
@@ -92,6 +94,7 @@ export const sample = {
 
 export const forYou = {
   title: ['Made for evenings', 'that end on a screen.'],
+  photoAlt: 'Two candles burning in a dark room.',
   on: {
     label: 'Lights on · for you if',
     items: [
@@ -121,6 +124,7 @@ export const faq = {
   title: ['Questions', 'before bed.'],
   rulerLabel: 'All 14 nights',
   unsure: `Still unsure? Write to ${CONTACT}.`,
+  photoAlt: 'An open book on a table beside a candle lantern and an alarm clock, late in the evening.',
   items: [
     {
       q: 'Is this medical advice?',

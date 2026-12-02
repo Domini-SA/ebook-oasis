@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import candleImg from '@/assets/photos/candle-clock-book.jpg';
+import candlesImg from '@/assets/photos/candles-dark.jpg';
 import { ctaLabel, faq, forYou, PRICE, PRICE_A11Y, pricing } from '@/shared/content';
 import { Book, ButtonLink, Eyebrow, FaqItem, NightRuler, Reveal, Section } from '@/shared/design-system';
 
@@ -13,6 +15,17 @@ export function ForYou() {
             {l}
           </span>
         ))}
+      </Reveal>
+      <Reveal light i={1} className="mx-auto mt-12 max-w-[46rem]">
+        <img
+          src={candlesImg}
+          alt={forYou.photoAlt}
+          width={1024}
+          height={768}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[3/2] w-full object-cover object-[70%_20%] md:aspect-[21/9]"
+        />
       </Reveal>
       <Reveal i={1} className="mx-auto mt-12 max-w-[46rem]">
         <h3 className="label text-primary">{forYou.on.label}</h3>
@@ -101,6 +114,17 @@ export function Faq() {
           </Reveal>
           <Reveal as="p" i={3} className="mt-8 text-body-s text-text-soft">
             {faq.unsure}
+          </Reveal>
+          <Reveal light i={4} className="mt-10">
+            <img
+              src={candleImg}
+              alt={faq.photoAlt}
+              width={1024}
+              height={679}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover object-[60%_50%]"
+            />
           </Reveal>
         </div>
         <Reveal i={1} className="border-t border-divider lg:border-t-0">

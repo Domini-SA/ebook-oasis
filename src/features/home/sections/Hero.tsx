@@ -1,6 +1,7 @@
 import { useReducedMotion, useScroll } from 'motion/react';
 import { useRef } from 'react';
 
+import lampImg from '@/assets/photos/lamp-bedside.jpg';
 import { ctaLabel, ctaMeta, hero } from '@/shared/content';
 import { Book, ButtonLink, cn, container, Notice } from '@/shared/design-system';
 
@@ -50,6 +51,16 @@ export function Hero() {
       </div>
       <div className={container}>
         <Notice className="mt-8 md:mt-12" />
+        <img
+          src={lampImg}
+          alt={hero.photoAlt}
+          width={1024}
+          height={683}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="mt-10 aspect-[4/3] w-full object-cover object-[72%_60%] md:mt-14 md:aspect-[16/9]"
+        />
       </div>
     </section>
   );
